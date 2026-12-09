@@ -15,7 +15,7 @@
 - Celular primeiro: projetar a 390×844; funcionar a 360px sem rolagem lateral; desktop é adaptação (conteúdo até 1180px).
 - Cores: madeira `#6B4226`/`#8A5A36`, carvão `#141110`, creme `#F4EBDD`, branco `#FFFFFF`, vermelho-brasa `#C8321E` só em ações e preço.
 - Fontes: display condensado forte (Oswald 600/700) + texto legível (Inter 400/500/600), com fallbacks.
-- WhatsApp: `5519989767179`, em `config.js` (`whatsapp`).
+- WhatsApp: campo `whatsapp` em `config.js` fica **vazio** (`''`) no repositório público; Pedro preenche antes de enviar ao restaurante. Nenhum dado pessoal no repositório.
 - Avisos fixos: rodapé "Demonstração · cardápio e preços ilustrativos"; tela de pagamento "Pagamento simulado – nenhum valor é cobrado". Nenhum campo de cartão.
 - Dinheiro sempre em centavos inteiros; exibição `Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'})`.
 - Datas locais (nunca `toISOString` para "hoje"); strings `YYYY-MM-DD` interpretadas como data local.
@@ -40,7 +40,7 @@
 - Test: `tests/unit/bigbem-money.test.mjs`
 
 **Interfaces:**
-- Produces: `export const CONFIG = { name:'Big Bem', city:'Americana · SP', whatsapp:'5519989767179', instagram:'@bigbemrestaurante (exemplo)', hours:{ 0:[['11:00','15:30']], 1:[], 2:[['11:00','15:00']], 3:[['11:00','15:00']], 4:[['11:00','15:00']], 5:[['11:00','15:00'],['18:30','23:00']], 6:[['11:00','15:30'],['18:30','23:00']] }, maxParty:20, categories:[{id,label}], dishes:[{id,cat,name,desc,serves,priceCents,art,tag?}] }` (dia 0 = domingo; segunda fechada).
+- Produces: `export const CONFIG = { name:'Big Bem', city:'Americana · SP', whatsapp:'', instagram:'@bigbemrestaurante (exemplo)', hours:{ 0:[['11:00','15:30']], 1:[], 2:[['11:00','15:00']], 3:[['11:00','15:00']], 4:[['11:00','15:00']], 5:[['11:00','15:00'],['18:30','23:00']], 6:[['11:00','15:30'],['18:30','23:00']] }, maxParty:20, categories:[{id,label}], dishes:[{id,cat,name,desc,serves,priceCents,art,tag?}] }` (dia 0 = domingo; segunda fechada).
 - Produces: `formatBRL(cents:number):string`.
 
 - [ ] Step 1: teste `formatBRL(3870) === 'R$ 38,70'` e `formatBRL(123450) === 'R$ 1.234,50'` (normalizar espaço não separável com `.replace(/\s/g,' ')`); teste que todo prato tem `priceCents` inteiro > 0, `serves` em [1,2,3,4], `cat` existente em `categories`, `id` único.
@@ -74,11 +74,11 @@
 **Interfaces:**
 - Produces: `slotsFor(dateStr:string, config, now:Date):string[]` (horários de 30 em 30 min dentro de `hours`, excluindo os já passados se a data é hoje + 30 min de antecedência).
 - Produces: `validate({date,time,people,name,phone}, config, now):{ok:boolean, errors:{[field]:string}, bigGroup:boolean}`.
-- Produces: `waLink(number:string, text:string):string` → `https://wa.me/<number>?text=<encodeURIComponent(text)>`.
+- Produces: `waLink(number:string, text:string):string|null` → `https://wa.me/<number>?text=<encodeURIComponent(text)>`, ou `null` se `number` vazio.
 - Produces: `reservationText(r, config):string` e `orderText(order, lines, totalCents, config):string`.
 - Produces (order.js): `STEPS = ['sacola','pagamento','pago','chegou','na-chapa','pronto']`; `next(state:string):string`; `nextLabel(state)` → textos de botão: pagamento "Pagar com Pix (simulado)", pago "Cheguei no restaurante", chegou→ automático; `makeCode(seed:number):string` → código de 4 caracteres `BB-` + base36 maiúsculo.
 
-- [ ] Step 1: testes de reserva com `now = new Date(2026,11,9,10,0)` (quarta): `slotsFor('2026-12-14',…)` (segunda) → `[]`; `slotsFor('2026-12-12',…)` (sábado) contém `'11:00'` e `'22:30'` e não contém `'16:00'`; `slotsFor('2026-12-09', now 14:20)` começa em `'15:00'`; `validate` data `'2026-12-08'` → `errors.date`; `people:0` → `errors.people`; `people:25` → `ok:true, bigGroup:true`; nome vazio → `errors.name`; telefone com menos de 10 dígitos → `errors.phone`; `waLink('5519989767179','Mesa p/ 4 às 12:30 – sábado')` contém `wa.me/5519989767179?text=` e decodifica de volta ao texto original; `reservationText` contém data em formato `sáb., 12/12`.
+- [ ] Step 1: testes de reserva com `now = new Date(2026,11,9,10,0)` (quarta): `slotsFor('2026-12-14',…)` (segunda) → `[]`; `slotsFor('2026-12-12',…)` (sábado) contém `'11:00'` e `'22:30'` e não contém `'16:00'`; `slotsFor('2026-12-09', now 14:20)` começa em `'15:00'`; `validate` data `'2026-12-08'` → `errors.date`; `people:0` → `errors.people`; `people:25` → `ok:true, bigGroup:true`; nome vazio → `errors.name`; telefone com menos de 10 dígitos → `errors.phone`; `waLink('5500000000000','Mesa p/ 4 às 12:30 – sábado')` contém `wa.me/5500000000000?text=`; `waLink('', texto)` → `null` e decodifica de volta ao texto original; `reservationText` contém data em formato `sáb., 12/12`.
 - [ ] Step 2: testes do pedido: `next('sacola')==='pagamento'`, `next('pronto')==='pronto'`; `makeCode(42)` casa `/^BB-[0-9A-Z]{4}$/`.
 - [ ] Step 3: rodar ambos → FAIL.
 - [ ] Step 4: implementar.
@@ -98,7 +98,7 @@
 
 Estrutura (ordem no celular): cabeçalho curto (nome + botão Reservar) → abertura: título "Chapa chiando, porção de família" + `heroChapa()` ocupando ~50% da tela + dois botões (Ver cardápio / Reservar mesa) → "Do fogo à mesa": 4 passos (Chapa no ponto · Carne selada · Queijo gratinando · Chega chiando), cada um com mini-ilustração → cardápio com abas roláveis e cartões (arte, nome, descrição, "serve 2", preço em brasa, botão +) → como funciona o pedido antecipado (3 linhas) → horários e endereço (exemplo) + Instagram → rodapé com aviso de demonstração. Barra fixa inferior: [Reservar] [Sacola · N · R$ X]. Folhas inferiores (`<dialog>`) para sacola/pagamento/acompanhamento e reserva; fecham com Esc, botão e toque fora; foco volta ao botão que abriu. Desktop ≥ 900px: abertura em duas colunas, cardápio em grade de 3.
 
-- [ ] Step 1: e2e falhando (390×844): carrega sem erro de console; sem rolagem lateral a 360px; clicar `+` em "Filé à parmegiana" → barra mostra `1` e `R$ 109,90`; recarregar mantém a sacola; abrir sacola → Pagar (simulado) → aparece código `BB-` e botão "Cheguei no restaurante" → clicar → status "Na chapa" e depois "Pronto"; reserva para segunda mostra "Fechado às segundas"; reserva válida mostra link com `wa.me/5519989767179`; último elemento do rodapé fica visível acima de `#bar` ao rolar até o fim.
+- [ ] Step 1: e2e falhando (390×844): carrega sem erro de console; sem rolagem lateral a 360px; clicar `+` em "Filé à parmegiana" → barra mostra `1` e `R$ 109,90`; recarregar mantém a sacola; abrir sacola → Pagar (simulado) → aparece código `BB-` e botão "Cheguei no restaurante" → clicar → status "Na chapa" e depois "Pronto"; reserva para segunda mostra "Fechado às segundas"; reserva válida com `whatsapp` vazio mostra a mensagem pronta com botão "Copiar mensagem" e nenhum link `wa.me`; com `whatsapp` preenchido via `window.BIGBEM_WHATSAPP='5500000000000'` antes de carregar, mostra link `wa.me/5500000000000`; último elemento do rodapé fica visível acima de `#bar` ao rolar até o fim.
 - [ ] Step 2: rodar `node tests/e2e/run.mjs` → FAIL.
 - [ ] Step 3: implementar HTML/CSS/app sem animações de destaque (só estados).
 - [ ] Step 4: rodar e2e → PASS; screenshots 390 e 1280 em scratchpad e conferir visualmente.
