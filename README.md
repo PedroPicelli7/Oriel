@@ -8,3 +8,11 @@ Landing page de portfólio para a marca conceitual **Oriel Advocacia** (direito 
 - Respeita `prefers-reduced-motion`, tema claro/escuro e telas a partir de 360px.
 
 Abra `index.html` no navegador. Nomes, registro OAB e contatos são exemplos.
+
+## Vídeo para Instagram
+
+`video/oriel-reels-1080x1920.mp4` — Reels/Stories, 9:16, 1080×1920, 30 fps, 26 s. Gravado quadro a quadro do próprio site: as portas do arco se abrem, a página percorre as seções e termina num cartão com o logo.
+
+## Publicar no GitHub Pages
+
+Settings → Pages → Build and deployment → Source: **Deploy from a branch** → Branch: `claude/zealous-dirac-fu3liu`, pasta `/ (root)` → Save. Em 1–2 minutos o site fica em `https://pedropicelli7.github.io/Oriel/`.
