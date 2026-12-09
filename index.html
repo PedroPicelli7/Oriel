@@ -1,515 +1,239 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Oriel Advocacia</title>
-<meta name="claude:search" content="Site institucional de um escritório de advocacia empresarial e patrimonial, em azul-noite, champanhe e marfim. Um arco dourado em 3D, como uma janela, abre suas duas folhas conforme a página rola e deixa a luz entrar. Traz áreas de atuação, método de trabalho, sócio, perguntas frequentes e formulário de contato. Lembra um portfólio de landing page premium para escritório jurídico.">
-<meta name="description" content="Oriel Advocacia: direito empresarial e patrimonial com rigor técnico e reserva absoluta.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-/* VOICE  occasion, hushed and formal: a law office that speaks little and precisely
-   IDEA   the oriel itself, the arched window of the brand mark, that opens to let light in
-   PICTURE a 3D champagne-gold arch whose two leaves open with scroll, warm light pouring through
-   COLOUR Grafite Noturno #0E1726 and Azul Oriel #1B2A41 fields, Champanhe #B89B5E accent, Marfim #F6F2EA ground
-   TYPE   Cormorant for titles and quotes, Inter for reading
-   LAYOUT laptop: full-bleed night scene, arch centred-right, title in the lower-left quiet corner; phone: title, arch, actions */
-:root{color-scheme:light dark;
---night:#0E1726;--oriel:#1B2A41;--gold:#B89B5E;--ivory:#F6F2EA;
---bg:light-dark(#F6F2EA,#0B121E);--surf:light-dark(#EFE8DA,#131E30);--card:light-dark(#FFFDF8,#18253A);
---ink:light-dark(#0E1726,#EEE8DC);--mute:light-dark(#4A5568,#A9B1BF);--line:light-dark(#D9CFBC,#2A3850);
---goldt:light-dark(#8A6F36,#CDB27A)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3,.serif{font-family:Cormorant,"Cormorant Garamond",Georgia,serif;font-weight:500;letter-spacing:-.01em;line-height:1.05;margin:0}
-h2{font-size:clamp(34px,4.6vw,52px);text-wrap:balance}
-h3{font-size:26px}
-p{margin:0}
-a{color:inherit}
-img,svg{max-width:100%}
-.band{padding:clamp(64px,9vw,128px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.lead{font-size:17px;color:var(--mute);max-width:60ch}
-.kick{font-size:14px;color:var(--goldt);font-weight:500;margin-bottom:14px;display:flex;align-items:center;gap:10px}
-.kick::before{content:"";width:28px;height:1px;background:currentColor}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:2px;font:500 15px Inter,sans-serif;text-decoration:none;border:1px solid var(--gold);cursor:pointer;transition:background .3s,color .3s,transform .3s}
-.btn.solid{background:var(--gold);color:var(--night)}
-.btn.solid:hover{background:#cdb27a}
-.btn.ghost{background:transparent;color:var(--ivory)}
-.btn.ghost:hover{background:rgba(184,155,94,.14)}
-.btn:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-
-/* nav */
-.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);color:var(--ivory);transition:background .4s,box-shadow .4s}
-.nav.solid{background:rgba(14,23,38,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(184,155,94,.25)}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand b{font:600 22px Cormorant,Georgia,serif;letter-spacing:.32em}
-.brand small{display:block;font-size:10px;letter-spacing:.3em;color:var(--gold);margin-top:-2px}
-.links{display:flex;gap:28px;font-size:14px}
-.links a{text-decoration:none;opacity:.82;padding:10px 0;position:relative}
-.links a::after{content:"";position:absolute;left:0;right:100%;bottom:4px;height:1px;background:var(--gold);transition:right .35s}
-.links a:hover{opacity:1}.links a:hover::after{right:0}
-.nav .btn{min-height:42px;padding:0 18px}
-
-/* hero */
-.hero{position:relative;height:220vh;background:var(--night);color:var(--ivory)}
-.stage{position:sticky;top:0;height:100svh;min-height:600px;overflow:hidden;display:grid}
-#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
-.fallback{position:absolute;right:8vw;top:50%;transform:translateY(-50%);width:min(40vw,420px);display:none}
-.no-gl .fallback{display:block}
-.hcopy{position:relative;z-index:2;align-self:end;padding:0 max(5vw,16px) clamp(56px,9vh,96px);max-width:680px;pointer-events:none}
-.hcopy>*{pointer-events:auto}
-.hcopy .kick{color:var(--gold)}
-.hcopy h1{font-size:clamp(38px,5.8vw,78px);text-wrap:balance}
-.hcopy h1 em{font-style:italic;color:#E9DFC9}
-.hcopy p{margin:22px 0 30px;font-size:17px;color:#C7CCD6;max-width:46ch}
-.acts{display:flex;flex-wrap:wrap;gap:12px}
-.scrollhint{position:absolute;right:max(5vw,16px);bottom:40px;z-index:2;font-size:13px;color:#9AA3B2;display:flex;align-items:center;gap:12px}
-.scrollhint i{width:1px;height:48px;background:linear-gradient(var(--gold),transparent);animation:drip 2.2s infinite}
-@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-.vignette{position:absolute;inset:0;background:radial-gradient(120% 90% at 70% 45%,transparent 40%,rgba(8,13,22,.75));pointer-events:none;z-index:1}
-
-/* promise strip */
-.strip{background:var(--oriel);color:var(--ivory);padding:36px max(5vw,16px)}
-.strip .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
-.strip div div{border-left:1px solid rgba(184,155,94,.5);padding-left:20px}
-.strip b{display:block;font:500 24px Cormorant,serif;color:#E9DFC9;margin-bottom:4px}
-.strip p{font-size:14px;color:#AEB6C4}
-
-/* areas */
-.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:end;margin-bottom:56px}
-.areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;perspective:1200px}
-.area{position:relative;background:var(--card);border:1px solid var(--line);padding:34px 30px 30px;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .4s,box-shadow .5s;will-change:transform}
-.area:hover{border-color:var(--gold);box-shadow:0 30px 60px -40px rgba(14,23,38,.5)}
-.area svg{width:44px;height:54px;color:var(--gold);margin-bottom:22px;transform:translateZ(30px)}
-.area h3{margin-bottom:12px;transform:translateZ(20px)}
-.area p{color:var(--mute);font-size:15px}
-.area ul{list-style:none;padding:0;margin:18px 0 0;border-top:1px solid var(--line);font-size:14px}
-.area li{padding:9px 0;border-bottom:1px solid var(--line);display:flex;gap:10px}
-.area li::before{content:"";flex:none;width:5px;height:5px;margin-top:9px;background:var(--gold);transform:rotate(45deg)}
-
-/* method */
-.method{background:var(--night);color:var(--ivory)}
-.method .lead{color:#AEB6C4}
-.steps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:64px}
-.rail{position:absolute;left:0;right:0;top:27px;height:1px;background:rgba(184,155,94,.22)}
-.rail i{position:absolute;inset:0;background:var(--gold);transform-origin:left;transform:scaleX(var(--p,0))}
-.step{position:relative}
-.dot{width:56px;height:56px;border-radius:50% 50% 2px 2px;border:1px solid var(--gold);background:var(--night);display:grid;place-items:center;font:500 22px Cormorant,serif;color:var(--gold);margin-bottom:24px;transition:background .5s,color .5s}
-.step.on .dot{background:var(--gold);color:var(--night)}
-.step h3{margin-bottom:10px;color:#F1EBDD}
-.step p{font-size:15px;color:#AEB6C4}
-.step small{display:block;margin-top:14px;font-size:13px;color:var(--gold)}
-
-/* partner */
-.partner{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:center}
-.pcard{position:relative;aspect-ratio:4/5;background:linear-gradient(160deg,#1B2A41,#0E1726);overflow:hidden;color:var(--ivory)}
-.pcard svg{position:absolute;inset:0;width:100%;height:100%}
-.pcard .cap{position:absolute;left:28px;right:28px;bottom:26px}
-.pcard .cap b{font:500 30px Cormorant,serif;display:block}
-.pcard .cap span{font-size:13px;color:var(--gold);letter-spacing:.04em}
-blockquote{margin:28px 0;font:italic 400 clamp(24px,2.6vw,32px)/1.3 Cormorant,serif;color:var(--ink);border-left:1px solid var(--gold);padding-left:24px}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin-top:28px}
-.facts div{padding:14px 0;border-top:1px solid var(--line)}
-.facts dt{font-size:13px;color:var(--mute)}
-.facts dd{margin:2px 0 0;font-weight:500}
-
-/* faq */
-.faqgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px)}
-details{border-top:1px solid var(--line)}
-details:last-child{border-bottom:1px solid var(--line)}
-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font:500 23px/1.25 Cormorant,serif;min-height:44px}
-summary::-webkit-details-marker{display:none}
-summary span{flex:none;width:28px;height:28px;border:1px solid var(--gold);border-radius:50%;position:relative;transition:transform .4s}
-summary span::before,summary span::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1px;background:var(--goldt);transform:translate(-50%,-50%)}
-summary span::after{transform:translate(-50%,-50%) rotate(90deg)}
-details[open] summary span{transform:rotate(45deg)}
-details p{padding:0 48px 24px 0;color:var(--mute)}
-
-/* contact */
-.contact{background:var(--surf)}
-.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px)}
-.info{margin-top:32px;display:grid;gap:0}
-.info div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line);font-size:15px}
-.info dt{color:var(--mute);font-size:14px}
-.info dd{margin:0;font-weight:500;overflow-wrap:anywhere}
-form{background:var(--card);border:1px solid var(--line);padding:clamp(24px,3.5vw,44px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-form .full{grid-column:1/-1}
-label{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
-input,select,textarea{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:2px;padding:12px 14px;min-height:48px}
-textarea{min-height:110px;resize:vertical}
-input:focus,select:focus,textarea:focus{border-color:var(--gold)}
-.check{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--mute)}
-.check input{width:20px;min-height:20px;height:20px;margin:2px 0 0;accent-color:var(--gold);flex:none}
-.err{color:#B4442F;font-size:13px;margin-top:4px;min-height:0}
-.done{grid-column:1/-1;border:1px solid var(--gold);padding:20px;display:none}
-.done.show{display:block}
-.done pre{white-space:pre-wrap;font:14px/1.6 Inter,sans-serif;background:var(--bg);padding:14px;margin:12px 0;overflow-x:auto}
-form .btn{color:var(--night)}
-
-/* footer */
-footer{background:var(--night);color:#AEB6C4;padding:64px max(5vw,16px) 36px;font-size:14px}
-.fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px;padding-bottom:40px;border-bottom:1px solid rgba(184,155,94,.25)}
-footer h4{margin:0 0 12px;font:500 14px Inter,sans-serif;color:var(--ivory)}
-footer a{display:block;text-decoration:none;padding:4px 0}footer a:hover{color:var(--gold)}
-.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-top:24px;font-size:13px;color:#7E8798}
-
-/* reveal: content is readable without JS; JS only adds a soft rise */
-.js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
-.js .rv.in{opacity:1;transform:none}
-
-@media(max-width:960px){.links{display:none}.areas{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.rail{display:none}.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.head,.partner,.faqgrid,.cgrid{grid-template-columns:minmax(0,1fr)}.head{gap:16px}.strip .wrap{grid-template-columns:minmax(0,1fr);gap:18px}.pcard{aspect-ratio:5/4}}
-@media(max-width:600px){
-.hero{height:170vh}
-.stage{grid-template-rows:auto minmax(0,1fr)}
-.hcopy{align-self:start;padding-top:92px;padding-bottom:0}
-#gl{top:auto;bottom:0;height:44%}
-.vignette{background:linear-gradient(#0E1726 45%,transparent 60%)}
-.hcopy h1{font-size:36px}
-.hcopy p{margin:16px 0 22px;font-size:16px}
-.scrollhint{display:none}
-.areas,.steps,form,.facts{grid-template-columns:minmax(0,1fr)}
-.nav .btn{display:none}
-.fgrid{grid-template-columns:minmax(0,1fr)}
-.info div{grid-template-columns:minmax(0,1fr);gap:2px}
-details p{padding-right:0}
-}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
-</style>
+<meta name="description" content="Oriel Advocacia: direito empresarial e patrimonial em Campinas, com atendimento presencial e on-line. Sócios, famílias e empresas com decisões importantes pela frente.">
+<meta name="theme-color" content="#0E0C09">
+<meta name="claude:search" content="Site de um escritório de advocacia empresarial e patrimonial em preto e dourado. A entrada é uma porta em arco de madeira escura que se abre ao clique ou à rolagem e completa a frase “Quem nunca abre a porta / nunca descobre que havia saída”. Atrás dela, um escritório em 3D: um fio de ouro no piso conduz a câmera da estante (áreas de atuação) ao arquivo (método em quatro etapas), à janela (o escritório e o sócio) e à mesa (dúvidas e formulário de contato).">
+<link rel="preload" href="fonts/cormorant-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/posters/porta.webp" as="image" type="image/webp">
+<link rel="stylesheet" href="css/site.css">
+<link rel="modulepreload" href="vendor/three.bundle.js">
 <script>document.documentElement.classList.add('js')</script>
 </head>
-<body>
+<body class="is-closed">
+<a class="skip" href="#atuacao">Pular a entrada</a>
 
 <header class="nav" id="nav">
-  <a class="brand" href="#topo" aria-label="Oriel Advocacia, início">
-    <svg width="22" height="30" viewBox="0 0 22 30" aria-hidden="true"><path d="M2 28V11a9 9 0 0 1 18 0v17" fill="none" stroke="#B89B5E" stroke-width="1.6"/><path d="M11 2v26" stroke="#B89B5E" stroke-width=".8" opacity=".7"/><path d="M0 28.5h22" stroke="#B89B5E" stroke-width="1.6"/></svg>
-    <span><b>ORIEL</b><small>ADVOCACIA</small></span>
+  <a class="brand" href="#porta" aria-label="Oriel Advocacia, voltar à entrada">
+    <svg viewBox="0 0 32 40" aria-hidden="true"><path d="M3 39V16a13 13 0 0 1 26 0v23M16 3v36M3 39h26" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+    <span>Oriel <em>Advocacia</em></span>
   </a>
-  <nav class="links" aria-label="Seções">
-    <a href="#atuacao">Atuação</a><a href="#metodo">Como trabalhamos</a><a href="#escritorio">Escritório</a><a href="#duvidas">Dúvidas</a>
+  <nav aria-label="Seções">
+    <ul class="nav-links">
+      <li><a href="#atuacao">Atuação</a></li>
+      <li><a href="#metodo">Como trabalhamos</a></li>
+      <li><a href="#escritorio">O escritório</a></li>
+      <li><a href="#duvidas">Dúvidas</a></li>
+    </ul>
   </nav>
-  <a class="btn solid" href="#contato">Agendar conversa</a>
+  <a class="btn btn-gold nav-cta" href="#contato">Agendar conversa</a>
+  <button class="menu-btn" type="button" aria-haspopup="dialog" aria-controls="menu" data-open-menu>
+    <span class="menu-lines" aria-hidden="true"></span><span>Menu</span>
+  </button>
 </header>
 
+<dialog class="menu" id="menu" aria-label="Menu">
+  <button class="close" type="button" data-close aria-label="Fechar menu"></button>
+  <ol>
+    <li><a href="#atuacao"><span>I</span>Atuação</a></li>
+    <li><a href="#metodo"><span>II</span>Como trabalhamos</a></li>
+    <li><a href="#escritorio"><span>III</span>O escritório</a></li>
+    <li><a href="#contato"><span>IV</span>Dúvidas e contato</a></li>
+  </ol>
+  <p class="menu-contact"><a href="tel:+551900000000">+55 19 0000-0000</a><a href="mailto:contato@oriel.adv.br">contato@oriel.adv.br</a></p>
+</dialog>
+
+<div class="stage" aria-hidden="true">
+  <img class="poster" id="poster" src="assets/posters/porta.webp" alt="" width="1440" height="900" decoding="async" fetchpriority="high">
+  <canvas id="gl"></canvas>
+  <div class="veil"></div>
+</div>
+
 <main>
-<section class="hero" id="topo">
-  <div class="stage">
-    <canvas id="gl" aria-hidden="true"></canvas>
-    <svg class="fallback" viewBox="0 0 200 260" aria-hidden="true"><defs><radialGradient id="lg" cx="50%" cy="60%" r="60%"><stop offset="0" stop-color="#F6E7C4"/><stop offset="1" stop-color="#1B2A41"/></radialGradient></defs><path d="M30 250V100a70 70 0 0 1 140 0v150Z" fill="url(#lg)"/><path d="M30 250V100a70 70 0 0 1 140 0v150" fill="none" stroke="#B89B5E" stroke-width="5"/><path d="M100 30v220" stroke="#B89B5E" stroke-width="1.5"/><path d="M14 252h172" stroke="#B89B5E" stroke-width="6"/></svg>
-    <div class="vignette"></div>
-    <div class="hcopy">
-      <div class="kick">Direito empresarial e patrimonial</div>
-      <h1>Precisão jurídica com a discrição de quem <em>entende o que você construiu.</em></h1>
-      <p>Assessoramos empresários e famílias em decisões societárias, contratuais e patrimoniais. Com rigor técnico, linguagem clara e reserva absoluta.</p>
-      <div class="acts">
-        <a class="btn solid" href="#contato">Agendar uma conversa reservada</a>
-        <a class="btn ghost" href="#atuacao">Ver áreas de atuação</a>
-      </div>
+  <!-- Entrada -->
+  <section class="door" id="porta" aria-labelledby="frase">
+    <h1 id="frase" class="phrase">
+      <span class="phrase-a">Quem nunca abre a porta</span>
+      <span class="phrase-b">nunca descobre que havia saída.</span>
+    </h1>
+    <div class="door-actions">
+      <button class="door-open" type="button" id="abrir">
+        <span class="ring" aria-hidden="true"></span>
+        <span class="label">Abrir a porta</span>
+      </button>
+      <p class="door-hint" aria-hidden="true">ou role a página</p>
     </div>
-        <div class="scrollhint"><i></i>Role para abrir</div>
-  </div>
-</section>
-
-<section class="strip" aria-label="Nossos compromissos">
-  <div class="wrap">
-    <div><div><b>Sóbrio</b><p>Sem jargão desnecessário. Você entende cada passo antes de decidir.</p></div></div>
-    <div><div><b>Claro</b><p>Proposta de honorários por escrito, com escopo e prazos definidos.</p></div></div>
-    <div><div><b>Seguro</b><p>Sigilo profissional e tratamento de dados conforme a LGPD.</p></div></div>
-  </div>
-</section>
-
-<section class="band" id="atuacao">
-  <div class="wrap">
-    <div class="head rv">
-      <div><div class="kick">Áreas de atuação</div><h2>Onde o patrimônio e a empresa se encontram</h2></div>
-      <p class="lead">Seis frentes, um mesmo cuidado: entender o negócio e a família antes de propor qualquer estrutura jurídica.</p>
+    <div class="door-after">
+      <p class="lede">Oriel Advocacia. Direito empresarial e patrimonial para quem tem uma decisão importante pela frente: um sócio que quer sair, um contrato grande, a família que precisa se organizar.</p>
+      <p class="scroll-cue" aria-hidden="true"><span></span>Role para entrar</p>
     </div>
-    <div class="areas" id="areas"></div>
-  </div>
-</section>
+  </section>
 
-<section class="band method" id="metodo">
-  <div class="wrap">
-    <div class="head rv">
-      <div><div class="kick" style="color:var(--gold)">Como trabalhamos</div><h2>Quatro etapas, nenhuma surpresa</h2></div>
-      <p class="lead">Do primeiro contato ao acompanhamento, você sabe o que acontece, quem cuida e quanto custa.</p>
-    </div>
-    <div class="steps" id="steps"><div class="rail"><i id="railp"></i></div></div>
-  </div>
-</section>
+  <svg class="thread" id="thread" aria-hidden="true"><path class="thread-base"/><path class="thread-gold"/><g class="thread-nodes"></g></svg>
 
-<section class="band" id="escritorio">
-  <div class="wrap partner">
-    <div class="pcard rv" aria-label="Retrato do sócio, ilustração">
-      <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <defs><linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6E7C4" stop-opacity=".55"/><stop offset="1" stop-color="#B89B5E" stop-opacity=".05"/></linearGradient></defs>
-        <path d="M230 420V150a80 80 0 0 1 160 0v270Z" fill="url(#win)"/>
-        <path d="M230 420V150a80 80 0 0 1 160 0v270" fill="none" stroke="#B89B5E" stroke-width="2"/>
-        <path d="M310 70v350M230 250h160" stroke="#B89B5E" stroke-width="1" opacity=".6"/>
-        <g fill="#0B121E"><rect x="0" y="380" width="400" height="120"/></g>
-        <g fill="#24344F"><rect x="20" y="300" width="14" height="80"/><rect x="38" y="292" width="12" height="88"/><rect x="54" y="306" width="16" height="74"/><rect x="74" y="296" width="11" height="84"/><rect x="89" y="310" width="15" height="70"/></g>
-        <g fill="#B89B5E" opacity=".75"><rect x="38" y="320" width="12" height="2"/><rect x="74" y="330" width="11" height="2"/></g>
-        <circle cx="150" cy="230" r="44" fill="#22324C"/>
-        <path d="M70 420c0-70 36-120 80-120s80 50 80 120Z" fill="#22324C"/>
-        <path d="M138 300l12 40 12-40" fill="#F6F2EA" opacity=".85"/><path d="M146 305h8l-2 40h-4Z" fill="#B89B5E"/>
-      </svg>
-      <div class="cap"><b>Dr. Rafael Montenegro</b><span>SÓCIO · DIREITO EMPRESARIAL</span></div>
+  <!-- I. Estante -->
+  <section class="station" id="atuacao" data-station="1" data-side="right" aria-labelledby="t-atuacao">
+    <div class="card">
+      <p class="kicker"><span class="node" aria-hidden="true"></span>A estante</p>
+      <h2 id="t-atuacao">O que você está vivendo tem nome jurídico. E caminho.</h2>
+      <p class="intro">Ninguém chega dizendo “preciso de direito societário”. Chega dizendo o que está acontecendo. Encontre a sua situação:</p>
+      <ul class="situations">
+        <li><h3>“Meu sócio quer sair da empresa.”</h3><p>Apuração de haveres, acordo de saída e alteração do contrato social, sem paralisar o negócio.</p><span class="area">Societário</span></li>
+        <li><h3>“Vou assinar um contrato grande e não entendi tudo.”</h3><p>Revisão linha a linha, com os riscos explicados em português e as cláusulas que valem negociar.</p><span class="area">Contratos empresariais</span></li>
+        <li><h3>“Quero proteger o que construí.”</h3><p>Holding familiar, regime de bens e doações planejadas para separar o patrimônio dos riscos do negócio.</p><span class="area">Planejamento patrimonial</span></li>
+        <li><h3>“Quero deixar tudo organizado para os meus filhos.”</h3><p>Testamento, sucessão na empresa familiar e inventário extrajudicial quando a lei permite.</p><span class="area">Sucessão</span></li>
+        <li><h3>“Vou comprar um imóvel e quero ter certeza.”</h3><p>Análise da matrícula, certidões do vendedor e contrato antes de qualquer sinal.</p><span class="area">Imobiliário</span></li>
+        <li><h3>“Não houve acordo.”</h3><p>Defesa técnica em disputas societárias e contratuais, com avaliação franca de chances, prazos e custos.</p><span class="area">Contencioso estratégico</span></li>
+      </ul>
+      <figure class="flow" aria-label="Como funciona: a sua situação entra, passa pela análise do escritório e volta como documentos e decisões.">
+        <div class="flow-col"><p class="flow-h">A sua situação</p><p>Contrato social</p><p>Matrículas e certidões</p><p>Mensagens e acordos informais</p></div>
+        <div class="flow-core" aria-hidden="true"><svg viewBox="0 0 32 40"><path d="M3 39V16a13 13 0 0 1 26 0v23M16 3v36M3 39h26" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></div>
+        <div class="flow-col"><p class="flow-h">O que você recebe</p><p>Parecer escrito e claro</p><p>Proposta com prazo e honorários</p><p>Documentos prontos para assinar</p></div>
+      </figure>
+      <button class="more" type="button" data-panel="estante">Documentos que costumam ser pedidos</button>
     </div>
-    <div class="rv">
-      <div class="kick">O escritório</div>
-      <h2>Um escritório pequeno de propósito</h2>
-      <blockquote>“Nosso trabalho é reduzir incertezas. Não prometemos resultados; prometemos método, transparência e atenção ao que é seu.”</blockquote>
-      <p class="lead">Atendemos um número limitado de clientes para que cada caso tenha o sócio à frente, do diagnóstico à execução. Ambiente reservado, com luz natural, e reuniões por videoconferência quando for mais conveniente.</p>
+  </section>
+
+  <!-- II. Arquivo -->
+  <section class="station" id="metodo" data-station="2" data-side="left" aria-labelledby="t-metodo">
+    <div class="card">
+      <p class="kicker"><span class="node" aria-hidden="true"></span>O arquivo</p>
+      <h2 id="t-metodo">Quatro gavetas, abertas nesta ordem.</h2>
+      <p class="intro">Você sabe o que acontece, quem cuida e quanto custa antes de cada passo.</p>
+      <ol class="steps">
+        <li data-step="1"><span class="num">I</span><div><h3>Conversa reservada</h3><p>Até uma hora, presencial em Campinas ou por vídeo. Você conta o contexto; nós explicamos os caminhos possíveis.</p></div></li>
+        <li data-step="2"><span class="num">II</span><div><h3>Diagnóstico</h3><p>Lemos os documentos e mapeamos os riscos. Você recebe um relatório escrito, em linguagem simples.</p></div></li>
+        <li data-step="3"><span class="num">III</span><div><h3>Proposta</h3><p>Escopo, prazos e honorários por escrito, antes de qualquer trabalho começar.</p></div></li>
+        <li data-step="4"><span class="num">IV</span><div><h3>Execução e acompanhamento</h3><p>O sócio conduz o caso do início ao fim, com atualização a cada etapa e canal direto.</p></div></li>
+      </ol>
+      <button class="more" type="button" data-panel="arquivo">O que você recebe em cada etapa</button>
+    </div>
+  </section>
+
+  <!-- III. Janela -->
+  <section class="station" id="escritorio" data-station="3" data-side="left" aria-labelledby="t-escritorio">
+    <div class="card">
+      <p class="kicker"><span class="node" aria-hidden="true"></span>A janela</p>
+      <h2 id="t-escritorio">Um escritório pequeno, de propósito.</h2>
+      <blockquote>“Nosso trabalho é reduzir incertezas. Não prometemos resultado; prometemos método, clareza e atenção ao que é seu.”<cite>Dr. Rafael Montenegro, sócio</cite></blockquote>
+      <p>Atendemos um número limitado de clientes para que cada caso tenha o sócio à frente, do diagnóstico à assinatura. O nome vem do <i>oriel</i>, a janela em arco que se projeta da fachada: um lugar de onde se vê a rua inteira, com calma.</p>
+      <dl class="commit">
+        <div><dt>Sóbrio</dt><dd>Sem jargão. Você entende cada passo antes de decidir.</dd></div>
+        <div><dt>Claro</dt><dd>Honorários por escrito, com escopo e prazo definidos.</dd></div>
+        <div><dt>Reservado</dt><dd>Sigilo profissional e dados tratados conforme a LGPD.</dd></div>
+      </dl>
       <dl class="facts">
         <div><dt>Sócio responsável</dt><dd>Dr. Rafael Montenegro</dd></div>
         <div><dt>Registro</dt><dd>OAB/SP 000.000</dd></div>
-        <div><dt>Atendimento</dt><dd>Presencial e on-line</dd></div>
-        <div><dt>Horário</dt><dd>Seg. a sex., 9h às 18h</dd></div>
+        <div><dt>Atendimento</dt><dd>Campinas e on-line para todo o Brasil</dd></div>
+        <div><dt>Horário</dt><dd>Segunda a sexta, 9h às 18h</dd></div>
       </dl>
+      <button class="more" type="button" data-panel="janela">A trajetória do sócio</button>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="band" id="duvidas" style="padding-top:0">
-  <div class="wrap faqgrid">
-    <div class="rv"><div class="kick">Dúvidas frequentes</div><h2>Antes da primeira conversa</h2><p class="lead" style="margin-top:18px">Respostas diretas para as perguntas que mais recebemos. Se a sua não estiver aqui, escreva para nós.</p></div>
-    <div id="faq"></div>
-  </div>
-</section>
-
-<section class="band contact" id="contato">
-  <div class="wrap cgrid">
-    <div class="rv">
-      <div class="kick">Contato</div>
-      <h2>Agende uma conversa reservada</h2>
-      <p class="lead" style="margin-top:18px">Conte em poucas linhas o que precisa. Retornamos em até um dia útil para marcar o melhor horário.</p>
-      <dl class="info">
-        <div><dt>Telefone</dt><dd>+55 19 0000-0000</dd></div>
-        <div><dt>E-mail</dt><dd>contato@oriel.adv.br</dd></div>
-        <div><dt>Endereço</dt><dd>Campinas · SP, com hora marcada</dd></div>
-        <div><dt>On-line</dt><dd>Videoconferência para todo o Brasil</dd></div>
-      </dl>
-    </div>
-    <form id="form" novalidate class="rv">
-      <div><label for="f-nome">Nome</label><input id="f-nome" name="nome" autocomplete="name" required></div>
-      <div><label for="f-tel">Telefone ou WhatsApp</label><input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(19) 90000-0000"></div>
-      <div class="full"><label for="f-mail">E-mail</label><input id="f-mail" name="mail" type="email" autocomplete="email" required></div>
-      <div class="full"><label for="f-area">Assunto</label><select id="f-area" name="area"></select></div>
-      <div class="full"><label for="f-msg">Em poucas linhas, o que você precisa?</label><textarea id="f-msg" name="msg" maxlength="600"></textarea></div>
-      <div class="full check"><input type="checkbox" id="f-lgpd" required><label for="f-lgpd" style="font-weight:400;margin:0">Autorizo o uso destes dados apenas para retorno deste contato, conforme a LGPD.</label></div>
-      <div class="full err" id="ferr" role="alert"></div>
-      <div class="full"><button class="btn solid" type="submit">Enviar pedido de contato</button></div>
-      <div class="done" id="done" aria-live="polite">
-        <b class="serif" style="font-size:24px">Pedido pronto.</b>
-        <p style="color:var(--mute);font-size:14px;margin-top:4px">Este é um site de demonstração: o envio ainda não está ligado a um servidor. Copie a mensagem abaixo e envie para o e-mail do escritório.</p>
-        <pre id="out"></pre>
-        <button class="btn solid" type="button" id="copy">Copiar mensagem</button>
+  <!-- IV. Mesa -->
+  <section class="station station-desk" id="contato" data-station="4" data-side="right" aria-labelledby="t-contato">
+    <div class="card card-wide">
+      <p class="kicker"><span class="node" aria-hidden="true"></span>A mesa</p>
+      <h2 id="t-contato">Sente-se. Conte o que está acontecendo.</h2>
+      <p class="intro">Respondemos em até um dia útil para marcar a primeira conversa. Nada do que você escrever aqui sai do escritório.</p>
+      <div class="desk-grid">
+        <form id="form" novalidate>
+          <div class="field"><label for="f-nome">Nome</label><input id="f-nome" name="nome" autocomplete="name" required></div>
+          <div class="field"><label for="f-tel">Telefone ou WhatsApp</label><input id="f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel"></div>
+          <div class="field"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email"></div>
+          <div class="field"><label for="f-assunto">Assunto</label>
+            <select id="f-assunto" name="assunto">
+              <option>Ainda não sei</option><option>Societário</option><option>Contratos empresariais</option><option>Planejamento patrimonial</option><option>Sucessão</option><option>Imobiliário</option><option>Contencioso estratégico</option>
+            </select></div>
+          <div class="field full"><label for="f-msg">Em poucas linhas, o que está acontecendo?</label><textarea id="f-msg" name="msg" rows="4"></textarea></div>
+          <label class="check full"><input type="checkbox" name="lgpd" id="f-lgpd"> <span>Autorizo o uso destes dados apenas para o retorno deste contato, conforme a LGPD.</span></label>
+          <p class="form-error full" id="form-error" role="alert" hidden></p>
+          <button class="btn btn-gold full" type="submit">Enviar pedido de conversa</button>
+          <div class="sent full" id="sent" hidden tabindex="-1">
+            <p class="sent-h">Pedido pronto para enviar.</p>
+            <p>Este site é uma demonstração e ainda não tem servidor. Envie a mensagem abaixo por e-mail ou WhatsApp.</p>
+            <pre id="sent-msg"></pre>
+            <p class="sent-actions"><a class="btn btn-gold" id="sent-mail" href="#">Enviar por e-mail</a><a class="btn btn-line" id="sent-wa" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a></p>
+          </div>
+        </form>
+        <div class="desk-side" id="duvidas">
+          <h3 class="faq-h">Antes da primeira conversa</h3>
+          <div class="faq">
+            <details><summary>Quanto custa a primeira conversa?</summary><p>A primeira reunião serve para entender o caso e dizer se e como podemos ajudar. As condições são informadas por escrito antes do agendamento.</p></details>
+            <details><summary>Como são definidos os honorários?</summary><p>Por proposta escrita, antes de qualquer trabalho, com escopo e prazo. Seguem como referência a tabela da OAB/SP e podem ser fixos, por etapa ou mensais.</p></details>
+            <details><summary>Quais documentos devo levar?</summary><p>Depende do caso. Depois do primeiro contato enviamos uma lista específica para a sua situação, para você não perder tempo juntando papel que não será usado.</p></details>
+            <details><summary>Vocês atendem fora de Campinas?</summary><p>Sim. Reuniões, assinaturas e acompanhamento podem ser feitos on-line; a maior parte dos atos societários e extrajudiciais já é digital.</p></details>
+            <details><summary>Como fica o sigilo?</summary><p>Sigilo profissional é dever do advogado e regra da casa. Documentos ficam em ambiente restrito e dados pessoais são tratados conforme a LGPD.</p></details>
+          </div>
+          <dl class="contact">
+            <div><dt>Telefone</dt><dd><a href="tel:+551900000000">+55 19 0000-0000</a></dd></div>
+            <div><dt>E-mail</dt><dd><a href="mailto:contato@oriel.adv.br">contato@oriel.adv.br</a></dd></div>
+            <div><dt>Endereço</dt><dd>Campinas, SP, com hora marcada</dd></div>
+          </dl>
+          <button class="more" type="button" data-panel="mesa">Como se preparar para a conversa</button>
+        </div>
       </div>
-    </form>
-  </div>
-</section>
+    </div>
+  </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="fgrid">
-      <div><div class="brand" style="margin-bottom:16px;color:var(--ivory)"><span><b>ORIEL</b><small>ADVOCACIA</small></span></div><p style="max-width:34ch">Precisão jurídica com a discrição de quem entende o que você construiu.</p></div>
-      <div><h4>Atuação</h4><a href="#atuacao">Societário</a><a href="#atuacao">Contratos</a><a href="#atuacao">Planejamento patrimonial</a></div>
-      <div><h4>Escritório</h4><a href="#metodo">Como trabalhamos</a><a href="#escritorio">Sócio</a><a href="#duvidas">Dúvidas</a></div>
-      <div><h4>Contato</h4><p>+55 19 0000-0000</p><p>contato@oriel.adv.br</p><p>Campinas · SP</p></div>
-    </div>
-    <div class="legal"><span>© 2026 Oriel Advocacia. Conteúdo informativo, conforme o Provimento 205/2021 da OAB.</span><span>Marca conceitual; nomes, registro e contatos são exemplos.</span></div>
-  </div>
+<footer class="foot">
+  <p class="foot-brand">Oriel <em>Advocacia</em></p>
+  <p>Conteúdo informativo, conforme o Provimento 205/2021 da OAB. Marca conceitual: nomes, registro e contatos são exemplos.</p>
+  <p>© 2026 Oriel Advocacia</p>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>
-{
-const AREAS=[
- {t:'Societário',d:'Constituição, acordos de sócios e reorganizações para que a estrutura acompanhe o crescimento da empresa.',i:['Acordo de sócios e quotistas','Entrada e saída de sócios','Fusões e reorganizações'],ic:'M8 50V20a14 14 0 0 1 28 0v30M22 6v44M2 50h40'},
- {t:'Contratos empresariais',d:'Redação e revisão de contratos que dizem exatamente o que foi combinado, sem ambiguidades.',i:['Fornecimento e distribuição','Prestação de serviços','Confidencialidade (NDA)'],ic:'M10 4h18l8 8v38H10ZM28 4v8h8M16 24h14M16 31h14M16 38h9'},
- {t:'Planejamento patrimonial',d:'Organização dos bens da família para proteger o que foi construído e reduzir conflitos futuros.',i:['Holding familiar','Doações com reserva de usufruto','Regime de bens'],ic:'M4 24 22 8l18 16M9 20v30h26V20M18 50V36h8v14'},
- {t:'Sucessão',d:'Planejamento sucessório e inventários conduzidos com serenidade, prazos claros e diálogo entre herdeiros.',i:['Testamentos','Inventário judicial e extrajudicial','Sucessão na empresa familiar'],ic:'M22 50V28M22 28c-10 0-16-8-16-16 8 0 16 6 16 16Zm0 0c10 0 16-8 16-16-8 0-16 6-16 16ZM10 50h24'},
- {t:'Imobiliário',d:'Segurança jurídica na compra, venda e locação de imóveis residenciais e comerciais.',i:['Due diligence de imóveis','Compra e venda','Locação comercial'],ic:'M6 50V18l16-10 16 10v32ZM14 26h6v6h-6ZM24 26h6v6h-6ZM18 50V38h8v12'},
- {t:'Contencioso estratégico',d:'Quando o acordo não é possível, defesa técnica com avaliação franca de riscos e custos.',i:['Disputas societárias','Cobranças e execuções','Mediação e arbitragem'],ic:'M22 6v44M8 14h28M8 14l-6 16h12ZM36 14l-6 16h12ZM14 50h16'}];
-const STEPS=[
- {t:'Conversa reservada',d:'Ouvimos o contexto, sem pressa. Primeira reunião de até 1 hora.',s:'Presencial ou on-line'},
- {t:'Diagnóstico',d:'Analisamos documentos e riscos, e explicamos as opções em linguagem simples.',s:'Relatório por escrito'},
- {t:'Proposta e estratégia',d:'Escopo, prazos e honorários definidos antes de qualquer trabalho começar.',s:'Sem custos ocultos'},
- {t:'Execução e acompanhamento',d:'O sócio conduz o caso e você recebe atualizações a cada etapa.',s:'Canal direto com o sócio'}];
-const FAQ=[
- ['Como funciona a primeira reunião?','É uma conversa reservada de até uma hora, presencial em Campinas ou por videoconferência. Você conta o contexto e nós explicamos os caminhos possíveis e o que será necessário para avaliá-los.'],
- ['Como são definidos os honorários?','Sempre por proposta escrita, antes de qualquer trabalho, com escopo e prazo claros. Os valores seguem como referência a tabela de honorários da OAB/SP e podem ser fixos, por etapa ou mensais.'],
- ['Quais documentos devo levar?','Contrato social e alterações, contratos em discussão, matrículas de imóveis e documentos pessoais, conforme o caso. Após o primeiro contato enviamos uma lista específica para a sua situação.'],
- ['Vocês atendem fora de Campinas?','Sim. Reuniões, assinaturas e acompanhamento podem ser feitos on-line, e a maior parte dos atos societários e extrajudiciais já é digital.'],
- ['Como fica o sigilo das informações?','O sigilo profissional é dever do advogado e regra do escritório. Documentos são guardados em ambiente restrito e os dados pessoais são tratados conforme a LGPD.']];
-const $=s=>document.querySelector(s);
-const svgIc=p=>`<svg viewBox="0 0 44 54" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="${p}"/></svg>`;
-$('#areas').innerHTML=AREAS.map(a=>`<article class="area rv">${svgIc(a.ic)}<h3>${a.t}</h3><p>${a.d}</p><ul>${a.i.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
-$('#steps').insertAdjacentHTML('beforeend',STEPS.map((s,i)=>`<div class="step rv"><div class="dot">${['I','II','III','IV'][i]}</div><h3>${s.t}</h3><p>${s.d}</p><small>${s.s}</small></div>`).join(''));
-$('#faq').innerHTML=FAQ.map((f,i)=>`<details class="rv"${i?'':' open'}><summary>${f[0]}<span></span></summary><p>${f[1]}</p></details>`).join('');
-$('#f-area').innerHTML=['Ainda não sei',...AREAS.map(a=>a.t)].map(x=>`<option>${x}</option>`).join('');
+<!-- Painéis de detalhe -->
+<dialog class="panel" id="panel-estante" aria-labelledby="p-estante">
+  <button class="close" type="button" data-close aria-label="Fechar"></button>
+  <h2 id="p-estante">Documentos que costumam ser pedidos</h2>
+  <p class="panel-lede">Não precisa reunir tudo antes da conversa. Isto é só para você saber o que vem pela frente.</p>
+  <div class="panel-grid">
+    <section><h3>Societário</h3><ul><li>Contrato social e todas as alterações</li><li>Acordo de sócios, se houver</li><li>Balanços dos últimos dois anos</li></ul></section>
+    <section><h3>Contratos</h3><ul><li>Minuta recebida, em arquivo editável</li><li>Propostas e e-mails da negociação</li><li>Contratos anteriores com a mesma parte</li></ul></section>
+    <section><h3>Patrimonial e sucessão</h3><ul><li>Certidão de casamento e pacto antenupcial</li><li>Matrículas dos imóveis</li><li>Relação de participações em empresas</li></ul></section>
+    <section><h3>Imobiliário</h3><ul><li>Matrícula atualizada (até 30 dias)</li><li>Dados completos do vendedor</li><li>Proposta ou contrato de sinal</li></ul></section>
+  </div>
+</dialog>
+<dialog class="panel" id="panel-arquivo" aria-labelledby="p-arquivo">
+  <button class="close" type="button" data-close aria-label="Fechar"></button>
+  <h2 id="p-arquivo">O que você recebe em cada etapa</h2>
+  <ol class="panel-steps">
+    <li><h3>Conversa reservada</h3><p>Resumo por e-mail com o que foi entendido e os próximos passos possíveis.</p></li>
+    <li><h3>Diagnóstico</h3><p>Relatório escrito: situação, riscos em ordem de importância e opções com prós e contras.</p></li>
+    <li><h3>Proposta</h3><p>Documento com escopo, cronograma, honorários e o que fica fora do trabalho.</p></li>
+    <li><h3>Execução</h3><p>Minutas para revisão, versões finais assinadas e atualização a cada marco combinado.</p></li>
+  </ol>
+</dialog>
+<dialog class="panel" id="panel-janela" aria-labelledby="p-janela">
+  <button class="close" type="button" data-close aria-label="Fechar"></button>
+  <h2 id="p-janela">A trajetória do sócio</h2>
+  <p class="panel-lede">Perfil ilustrativo de uma marca conceitual.</p>
+  <ol class="timeline">
+    <li><span>2008</span><p>Formação em Direito e início em escritório de grande porte, na área societária.</p></li>
+    <li><span>2013</span><p>Especialização em direito empresarial e primeiras reorganizações de empresas familiares.</p></li>
+    <li><span>2018</span><p>Funda a Oriel com a ideia de atender menos clientes, com mais proximidade.</p></li>
+    <li><span>Hoje</span><p>Conduz pessoalmente cada caso, com uma equipe enxuta de apoio.</p></li>
+  </ol>
+</dialog>
+<dialog class="panel" id="panel-mesa" aria-labelledby="p-mesa">
+  <button class="close" type="button" data-close aria-label="Fechar"></button>
+  <h2 id="p-mesa">Como se preparar para a conversa</h2>
+  <ul class="checklist">
+    <li>Escreva em três linhas o que aconteceu e o que você gostaria que acontecesse.</li>
+    <li>Anote datas importantes: assinaturas, prazos, conversas decisivas.</li>
+    <li>Separe os documentos que você já tem à mão, sem se preocupar com os que faltam.</li>
+    <li>Liste as pessoas envolvidas e o papel de cada uma.</li>
+    <li>Traga as perguntas que tiram o seu sono. Nenhuma é pequena demais.</li>
+  </ul>
+</dialog>
 
-/* reveal */
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const rvs=[...document.querySelectorAll('.rv')];
-if('IntersectionObserver' in window&&!reduce){
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const sib=[...e.target.parentElement.children].filter(c=>c.classList.contains('rv'));e.target.style.transitionDelay=Math.max(0,sib.indexOf(e.target))*90+'ms';e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
-  rvs.forEach(r=>io.observe(r));
-  setTimeout(()=>rvs.forEach(r=>r.classList.add('in')),4000);
-}else rvs.forEach(r=>r.classList.add('in'));
-
-/* card tilt */
-if(!reduce&&matchMedia('(hover:hover)').matches)document.querySelectorAll('.area').forEach(c=>{
-  c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateY(${x*8}deg) rotateX(${-y*8}deg) translateZ(6px)`});
-  c.addEventListener('pointerleave',()=>{c.style.transform=''});
-});
-
-/* scroll state */
-const nav=$('#nav'),hero=$('#topo'),rail=$('#railp'),stepsEl=$('#steps');
-let heroP=0;
-const onScroll=()=>{
-  const y=scrollY,h=hero.offsetHeight-innerHeight;
-  heroP=Math.min(1,Math.max(0,y/h));
-  nav.classList.toggle('solid',y>hero.offsetHeight-innerHeight-40||y>innerHeight*1.4);
-  const r=stepsEl.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.75-r.top)/(r.height+innerHeight*.2)));
-  rail.parentElement.style.setProperty('--p',p);
-  stepsEl.querySelectorAll('.step').forEach((s,i)=>s.classList.toggle('on',p>=i/4+.05));
-};
-addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
-
-/* form */
-const form=$('#form');
-form.addEventListener('submit',e=>{
-  e.preventDefault();
-  const v=id=>$(id).value.trim(),err=$('#ferr');
-  if(!v('#f-nome'))return err.textContent='Informe seu nome.',$('#f-nome').focus();
-  if(!/^\S+@\S+\.\S+$/.test(v('#f-mail')))return err.textContent='Informe um e-mail válido.',$('#f-mail').focus();
-  if(!$('#f-lgpd').checked)return err.textContent='Marque a autorização de uso dos dados para podermos retornar.',$('#f-lgpd').focus();
-  err.textContent='';
-  $('#out').textContent=`Olá, equipe Oriel.\n\nNome: ${v('#f-nome')}\nTelefone: ${v('#f-tel')||'não informado'}\nE-mail: ${v('#f-mail')}\nAssunto: ${v('#f-area')}\n\n${v('#f-msg')||'Gostaria de agendar uma conversa.'}`;
-  $('#done').classList.add('show');$('#done').scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'});
-});
-$('#copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText($('#out').textContent);e.target.textContent='Copiado'}catch(_){e.target.textContent='Selecione o texto e copie'}});
-
-/* ---------- 3D oriel ---------- */
-const cv=$('#gl');
-let ok=false;
-try{ok=!!window.THREE&&!!(cv.getContext('webgl2')||cv.getContext('webgl'))}catch(_){}
-if(!ok){document.body.classList.add('no-gl');cv.style.display='none'}
-else{
-const T=THREE;
-const R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:false,powerPreference:'high-performance'});
-R.setPixelRatio(Math.min(devicePixelRatio,2));R.setClearColor(0x0E1726);
-R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
-R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
-const scene=new T.Scene();scene.fog=new T.Fog(0x0E1726,9,22);
-const cam=new T.PerspectiveCamera(34,1,.1,60);
-const W=1.15,H=1.7,TH=.2,D=.34;           // half-width, straight height, frame thickness, depth
-const gold=new T.MeshStandardMaterial({color:0xB89B5E,metalness:.85,roughness:.28});
-const goldDim=new T.MeshStandardMaterial({color:0x9C8350,metalness:.8,roughness:.4});
-const leafM=new T.MeshStandardMaterial({color:0x111C30,metalness:.35,roughness:.55});
-const lineM=new T.LineBasicMaterial({color:0xB89B5E,transparent:true,opacity:.75});
-const root=new T.Group();scene.add(root);
-
-/* frame: outer arch minus inner arch */
-const arch=(w,h)=>{const s=new T.Shape();s.moveTo(-w,0);s.lineTo(-w,h);s.absarc(0,h,w,Math.PI,0,true);s.lineTo(w,0);s.lineTo(-w,0);return s};
-const outer=arch(W+TH,H);const hole=new T.Path();hole.moveTo(-W,0);hole.lineTo(W,0);hole.lineTo(W,H);hole.absarc(0,H,W,0,Math.PI,false);hole.lineTo(-W,0);outer.holes.push(hole);
-const ext={depth:D,bevelEnabled:true,bevelThickness:.03,bevelSize:.025,bevelSegments:3,curveSegments:64};
-const frame=new T.Mesh(new T.ExtrudeGeometry(outer,ext),gold);frame.position.z=-D/2;frame.castShadow=true;root.add(frame);
-/* inner fine bead */
-const bead=new T.Mesh(new T.TorusGeometry(W-.03,.012,8,96,Math.PI),goldDim);bead.position.set(0,H,D/2+.01);root.add(bead);
-/* sill + plinth */
-const sill=new T.Mesh(new T.BoxGeometry(2*(W+TH)+.5,.09,D+.3),gold);sill.position.set(0,-.045,0);sill.castShadow=sill.receiveShadow=true;root.add(sill);
-const sill2=new T.Mesh(new T.BoxGeometry(2*(W+TH)+.25,.05,D+.18),goldDim);sill2.position.set(0,-.115,0);root.add(sill2);
-
-/* two leaves, hinged at the jambs */
-const half=W-.012;
-const mkLeaf=dir=>{
-  const g=new T.Group();
-  const s=new T.Shape();s.moveTo(0,0);s.lineTo(half,0);s.lineTo(half,H+half);s.absarc(half,H,half,Math.PI/2,Math.PI,false);s.lineTo(0,0);
-  const m=new T.Mesh(new T.ExtrudeGeometry(s,{depth:.05,bevelEnabled:false,curveSegments:48}),leafM);m.castShadow=true;
-  const pane=new T.Shape();const p=.16,hp=half-p;pane.moveTo(p,p);pane.lineTo(half-.05,p);pane.lineTo(half-.05,H);pane.lineTo(half-.05,H+hp-.05);pane.absarc(half,H,hp,Math.PI/2+.06,Math.PI,false);pane.lineTo(p,p);
-  const pts=pane.getPoints(64).map(q=>new T.Vector3(q.x,q.y,.056));
-  const ln=new T.LineLoop(new T.BufferGeometry().setFromPoints(pts),lineM);
-  const bar=new T.Mesh(new T.BoxGeometry(half-.2,.012,.012),goldDim);bar.position.set(half/2+.02,H*.55,.06);
-  const knob=new T.Mesh(new T.SphereGeometry(.035,16,12),gold);knob.position.set(half-.12,H*.55,.08);
-  g.add(m,ln,bar,knob);
-  if(dir<0){g.scale.x=-1}
-  const pivot=new T.Group();pivot.position.set(dir*-W,0,.02);g.position.set(0,0,0);pivot.add(g);
-  if(dir<0){pivot.position.x=W}
-  root.add(pivot);return pivot};
-const leafL=mkLeaf(1),leafR=mkLeaf(-1);
-
-/* light behind */
-const glowMat=new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{u:{value:0}},
-  vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader:'varying vec2 v;uniform float u;void main(){float d=distance(v,vec2(.5,.42));vec3 c=mix(vec3(1.,.95,.82),vec3(.72,.6,.37),smoothstep(.0,.5,d));float a=(1.-smoothstep(.05,.55,d))*(.18+.82*u);gl_FragColor=vec4(c,a);}'});
-const glow=new T.Mesh(new T.PlaneGeometry(4.6,5.4),glowMat);glow.position.set(0,1.6,-.6);root.add(glow);
-/* beam on the floor */
-const beamMat=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{u:{value:0}},
-  vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader:'varying vec2 v;uniform float u;void main(){float w=1.-smoothstep(.0,.5,abs(v.x-.5)*(1.4-v.y*.9));float a=w*pow(v.y,1.6)*.38*u;gl_FragColor=vec4(vec3(.98,.88,.66)*a,a);}'});
-const beam=new T.Mesh(new T.PlaneGeometry(3.2,6),beamMat);beam.rotation.x=-Math.PI/2;beam.position.set(0,-.138,2.9);root.add(beam);
-
-/* floor */
-const floor=new T.Mesh(new T.PlaneGeometry(40,40),new T.MeshStandardMaterial({color:0x03060B,metalness:.1,roughness:.95}));
-floor.rotation.x=-Math.PI/2;floor.position.y=-.14;floor.receiveShadow=true;scene.add(floor);
-
-/* dust in the light */
-const N=420,pos=new Float32Array(N*3),spd=new Float32Array(N);let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-for(let i=0;i<N;i++){pos[i*3]=(rnd()-.5)*3.6;pos[i*3+1]=rnd()*3.6;pos[i*3+2]=rnd()*3.4-.4;spd[i]=.04+rnd()*.12}
-const pg=new T.BufferGeometry();pg.setAttribute('position',new T.BufferAttribute(pos,3));
-const dot=document.createElement('canvas');dot.width=dot.height=32;{const c=dot.getContext('2d'),gr=c.createRadialGradient(16,16,0,16,16,16);gr.addColorStop(0,'rgba(255,240,205,1)');gr.addColorStop(1,'rgba(255,240,205,0)');c.fillStyle=gr;c.fillRect(0,0,32,32)}
-const pm=new T.PointsMaterial({size:.035,map:new T.CanvasTexture(dot),transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:0});
-const dust=new T.Points(pg,pm);root.add(dust);
-
-/* lights */
-scene.add(new T.HemisphereLight(0x8EA0C0,0x05080F,.28));
-const key=new T.DirectionalLight(0xFFF1D6,1.4);key.position.set(-3,5,5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.camera.left=-4;key.shadow.camera.right=4;key.shadow.camera.top=5;key.shadow.camera.bottom=-2;scene.add(key);
-const rim=new T.DirectionalLight(0xB89B5E,.9);rim.position.set(4,2,-3);scene.add(rim);
-const back=new T.PointLight(0xFFE2A8,0,9,1.6);back.position.set(0,1.7,-.9);root.add(back);
-const front=new T.PointLight(0xFFE2A8,0,7,2);front.position.set(0,1.2,1.4);root.add(front);
-
-/* size */
-let wide=true;
-const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();wide=w>600;
-  root.position.x=w>960?1.85:w>600?1.1:0;root.position.y=w>600?-.15:-.25;root.scale.setScalar(w>600?1:.9)};
-const ro=new ResizeObserver(size);ro.observe(cv);size();
-
-/* interaction */
-let mx=0,my=0,tx=0,ty=0;
-addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5},{passive:true});
-const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-let intro=0,last=performance.now(),vis=true;
-new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(hero);
-const tick=now=>{
-  requestAnimationFrame(tick);
-  const dt=Math.min(.05,(now-last)/1000);last=now;if(!vis)return;
-  intro=Math.min(1,intro+dt*(reduce?10:.55));
-  const ie=ease(intro);
-  const open=reduce?.55:Math.max(.12*ie,ease(Math.min(1,heroP*1.35)));
-  leafL.rotation.y=-open*1.45;leafR.rotation.y=open*1.45;
-  glowMat.uniforms.u.value=open;beamMat.uniforms.u.value=open;
-  back.intensity=.4+open*5;front.intensity=open*1.6;pm.opacity=.15+open*.75;
-  R.toneMappingExposure=.9+open*.25;
-  mx+=(tx-mx)*.05;my+=(ty-my)*.05;
-  const z=(reduce?8:8.6-ie*.8-heroP*.7)+(wide?0:1.2);
-  cam.position.set(Math.sin(mx*.6)*1.2+(wide?0:0),1.55+my*-.5+(1-ie)*.6,z);
-  cam.lookAt(root.position.x*.55,1.15+root.position.y*.5,0);
-  root.rotation.y=-.32+mx*.25+(1-ie)*-.5+heroP*.28;
-  for(let i=0;i<N;i++){let y=pos[i*3+1]+spd[i]*dt;if(y>3.6)y=0;pos[i*3+1]=y;pos[i*3]+=Math.sin(now*.0004+i)*.0006}
-  pg.attributes.position.needsUpdate=true;
-  R.render(scene,cam);
-};
-requestAnimationFrame(tick);
-}
-}
-</script>
+<script type="importmap">{"imports":{"three":"./vendor/three.bundle.js"}}</script>
+<script type="module" src="js/main.js"></script>
 </body>
 </html>
