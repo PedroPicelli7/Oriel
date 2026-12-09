@@ -34,8 +34,10 @@ export function bindForm(form) {
     if (!r.ok) {
       const map = { nome: 'f-nome', tel: 'f-tel', email: 'f-email', lgpd: 'f-lgpd' };
       Object.keys(r.errors).forEach((k) => form.querySelector('#' + map[k])?.setAttribute('aria-invalid', 'true'));
-      err.textContent = Object.values(r.errors).join(' ');
+      sent.hidden = true;
+      err.textContent = '';
       err.hidden = false;
+      requestAnimationFrame(() => { err.textContent = Object.values(r.errors).join(' '); });
       form.querySelector('#' + map[Object.keys(r.errors)[0]])?.focus();
       return;
     }

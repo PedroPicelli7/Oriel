@@ -29,3 +29,9 @@ test('rotating a phone keeps the same station lit on the thread', async (t) => {
   const after = await page.evaluate(() => window.__oriel.thread.litCount());
   assert.equal(after, before);
 });
+
+test('without WebGL the door still opens (open-door image)', async (t) => {
+  const { page } = await open(t, { path: '?nogl' });
+  await page.click('#abrir'); await page.waitForTimeout(800);
+  assert.match(await page.locator('#poster').getAttribute('src'), /porta-aberta\.webp$/);
+});

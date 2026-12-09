@@ -42,7 +42,8 @@ export function createThread(svg, stationEls) {
     const host = svg.parentElement.getBoundingClientRect();
     const reach = innerHeight * .62 - host.top; // how far down the page the reader has got
     let drawn = 0;
-    for (const [s, y] of samples) { if (y <= reach) drawn = s; else break; }
+    if (document.body.classList.contains('reduced')) drawn = len;
+    else for (const [s, y] of samples) { if (y <= reach) drawn = s; else break; }
     gold.style.strokeDashoffset = len - drawn;
     nodes.forEach(({ c, y }) => c.classList.toggle('lit', y <= reach));
   }

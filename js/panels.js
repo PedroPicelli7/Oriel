@@ -12,6 +12,10 @@ export function bindPanels() {
   document.querySelectorAll('[data-panel]').forEach((b) => b.addEventListener('click', () => open(document.getElementById('panel-' + b.dataset.panel), b)));
   const menu = document.getElementById('menu');
   document.querySelector('[data-open-menu]').addEventListener('click', (e) => open(menu, e.currentTarget));
-  menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => menu.close()));
+  menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => {
+    last = null; menu.close();
+    const target = document.querySelector(a.hash); const h = target?.querySelector('h2');
+    if (h) { h.setAttribute('tabindex', '-1'); requestAnimationFrame(() => h.focus({ preventScroll: true })); }
+  }));
   return { open: (name, from) => open(document.getElementById('panel-' + name), from) };
 }

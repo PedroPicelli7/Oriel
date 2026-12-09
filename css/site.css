@@ -47,8 +47,8 @@ button{font:inherit;color:inherit}
 .nav-cta{min-height:42px;font-size:14px}
 .menu-btn{display:none;align-items:center;gap:10px;background:none;border:1px solid var(--line-2);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer;font-size:14px}
 .menu-lines{width:16px;height:8px;border-top:1px solid currentColor;border-bottom:1px solid currentColor}
-body.is-closed .nav-links,body.is-closed .nav-cta{opacity:0;pointer-events:none}
-.nav-links,.nav-cta{transition:opacity .6s .4s}
+body.is-closed .nav-links,body.is-closed .nav-cta{opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.nav-links,.nav-cta{transition:opacity .6s .4s,visibility 0s .4s}
 
 /* Stage: fixed 3D scene behind everything */
 .stage{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--night)}
@@ -72,7 +72,7 @@ main{position:relative;z-index:2}
 body.is-opening .phrase-b,body.is-open .phrase-b{opacity:1;transform:none;transition-delay:.9s}
 body.is-opening .phrase-a,body.is-open .phrase-a{color:var(--stone)}
 .door-actions{grid-column:1/-1;grid-row:2;display:flex;flex-direction:column;align-items:center;gap:10px;transition:opacity .5s}
-body:not(.is-closed) .door-actions{opacity:0;pointer-events:none}
+body:not(.is-closed) .door-actions{opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
 .door-open{position:relative;display:flex;align-items:center;gap:14px;background:none;border:0;cursor:pointer;padding:8px 18px 8px 8px;font:500 15px/1 var(--sans);letter-spacing:.02em;min-height:56px}
 .door-open .ring{width:44px;height:44px;border-radius:50%;border:1px solid var(--brass);position:relative}
 .door-open .ring::after{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--light);box-shadow:0 0 18px 4px rgba(233,205,140,.55);animation:pulse 2.4s ease-in-out infinite}
@@ -210,7 +210,10 @@ dialog[open]{animation:rise .35s var(--ease)}
 @media (max-width:760px){
   :root{--nav-h:64px}
   .nav{gap:10px}
-  .nav-cta{display:none}
+  .nav-cta{min-height:44px;padding:0 14px;font-size:13px}
+  .menu-btn span:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .menu-btn{padding:0 14px;position:relative}
+  .brand em{display:none}
   .brand span{font-size:20px}
   .door{grid-template-columns:1fr;grid-template-rows:auto 1fr auto auto;text-align:center;padding-bottom:22px}
   .phrase-a{grid-column:1;grid-row:1;text-align:center;padding:12px 0 0;font-size:clamp(32px,9vw,44px)}

@@ -39,3 +39,10 @@ test('keyboard: Enter on the button opens the door', async (t) => {
   await page.waitForTimeout(2800);
   assert.equal(await page.evaluate(() => window.__oriel.door.state), 'open');
 });
+
+test('an odd hash (#1) does not break the page or lock the scroll', async (t) => {
+  const { page, errors } = await open(t, { path: '#1' });
+  await page.click('#abrir'); await page.waitForTimeout(3000);
+  assert.equal(await page.evaluate(() => window.__oriel.door.state), 'open');
+  assert.deepEqual(errors, []);
+});

@@ -123,10 +123,10 @@ export async function createRoom(canvas, { quality = 'high', onReady } = {}) {
   const cabSpot = new THREE.SpotLight(0xffd59a, 18, 7, .5, .7, 1.6); cabSpot.position.set(3.6, 4.2, -6.2); cabSpot.target.position.set(4.6, .8, -6.8); scene.add(cabSpot, cabSpot.target);
   // the light that spills out when the door opens
   const spill = new THREE.SpotLight(0xffd08a, 0, 14, .55, .55, 1.3); spill.position.set(0, 2.4, -3.2); spill.target.position.set(0, 0, 4);
-  spill.castShadow = true; spill.shadow.mapSize.setScalar(hi ? 1024 : 512); spill.shadow.bias = -.0005; scene.add(spill, spill.target);
+  spill.castShadow = hi; spill.shadow.mapSize.setScalar(1024); spill.shadow.bias = -.0005; scene.add(spill, spill.target);
   // a soft key outside, from above the door, so the closed door reads
   const doorKey = new THREE.SpotLight(0xffe2b5, 30, 12, .42, .7, 1.4); doorKey.position.set(.6, 6.2, 4.2); doorKey.target.position.set(0, 1.6, 0);
-  doorKey.castShadow = true; doorKey.shadow.mapSize.setScalar(1024); scene.add(doorKey, doorKey.target);
+  doorKey.castShadow = hi; doorKey.shadow.mapSize.setScalar(1024); scene.add(doorKey, doorKey.target);
   const lampLight = new THREE.PointLight(0xffc979, 1.1, 4.5, 1.6); scene.add(lampLight);
 
   // ---------- props ----------
@@ -188,7 +188,7 @@ export async function createRoom(canvas, { quality = 'high', onReady } = {}) {
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
   const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), .38, .55, .95);
-  composer.addPass(bloom);
+  composer.addPass(bloom); bloom.enabled = hi;
   const grain = new ShaderPass({
     uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uVig: { value: .9 } },
     vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
@@ -207,7 +207,9 @@ export async function createRoom(canvas, { quality = 'high', onReady } = {}) {
   let hovered = null, drawers = [0, 0, 0, 0];
 
   function resize() {
-    w = canvas.clientWidth || innerWidth; h = canvas.clientHeight || innerHeight;
+    const nw = canvas.clientWidth || innerWidth, nh = canvas.clientHeight || innerHeight;
+    if (nw === w && Math.abs(nh - h) < 120 && w > 1) return; // mobile toolbar show/hide: keep buffers
+    w = nw; h = nh;
     narrow = w / h < .85;
     renderer.setSize(w, h, false); composer.setSize(w, h);
     bloom.resolution.set(w / 2, h / 2);
@@ -225,8 +227,14 @@ export async function createRoom(canvas, { quality = 'high', onReady } = {}) {
 
   const clock = { last: performance.now(), elapsedTime: 0, getDelta() { const n = performance.now(), d = (n - this.last) / 1000; this.last = n; this.elapsedTime += d; return d; } };
   let raf = 0, firstFrame = true, reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let lastKey = '', idleSince = 0, skip = 0;
   function frame() {
     raf = requestAnimationFrame(frame);
+    // when nothing moves, render at a third of the rate (dust still drifts)
+    const key = progress.toFixed(3) + doorAmt.toFixed(3) + mouse.x.toFixed(2) + mouse.y.toFixed(2) + hovered;
+    const now = performance.now();
+    if (key !== lastKey) { lastKey = key; idleSince = now; }
+    if (now - idleSince > 1500 && (skip = (skip + 1) % 3)) return;
     const dt = Math.min(clock.getDelta(), .05), t = clock.elapsedTime;
     mouseS.lerp(mouse, reduced ? 1 : 1 - Math.pow(.02, dt));
     const p = reduced ? Math.round(progress) : progress;
@@ -268,7 +276,7 @@ export async function createRoom(canvas, { quality = 'high', onReady } = {}) {
     if (firstFrame) { firstFrame = false; onReady?.(); }
   }
   frame();
-  addEventListener('resize', resize);
+  let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(resize, 150); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) cancelAnimationFrame(raf); else { clock.getDelta(); frame(); } });
 
   // ---------- picking ----------

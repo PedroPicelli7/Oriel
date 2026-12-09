@@ -11,7 +11,7 @@ const reduced = reducedMQ.matches || new URLSearchParams(location.search).has('r
 const stationIds = ['atuacao', 'metodo', 'escritorio', 'contato'];
 const stations = stationIds.map((id) => document.getElementById(id));
 const doorSection = $('#porta');
-const deepLink = location.hash && location.hash !== '#porta' && document.querySelector(location.hash);
+const deepLink = (() => { try { const id = decodeURIComponent(location.hash.slice(1)); return id && id !== 'porta' ? document.getElementById(id) : null; } catch { return null; } })();
 const names = ['porta', 'estante', 'arquivo', 'janela', 'mesa'];
 const labels = { estante: 'A estante: áreas de atuação', arquivo: 'O arquivo: como trabalhamos', janela: 'A janela: o escritório', mesa: 'A mesa: agendar conversa' };
 
@@ -23,6 +23,7 @@ bindForm($('#form'));
 
 // ---------- door ----------
 const door = bindDoor({ button: $('#abrir'), reduced, startOpen: !!deepLink, onChange: () => tick() });
+if (reduced) document.body.classList.add('reduced');
 if (deepLink) requestAnimationFrame(() => deepLink.scrollIntoView());
 
 // ---------- scroll → progress ----------
@@ -50,12 +51,14 @@ function tick() {
   if (st !== lastStation) {
     lastStation = st;
     document.body.dataset.side = st === 0 ? '' : st === 4 ? 'full' : stations[st - 1].dataset.side === 'right' ? 'right' : 'left';
-    navLinks.forEach((a) => a.toggleAttribute('aria-current', a.hash === '#' + stationIds[st - 1]));
+    const navFor = ['', '#atuacao', '#metodo', '#escritorio', '#duvidas'][st];
+    navLinks.forEach((a) => (a.hash === navFor ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
   }
   // steps light up with the drawers (or by scroll position when there is no 3D)
   const dr = room ? room.drawers() : [0, 1, 2, 3].map((k) => (p - 1.5 - k * .22 > 0 ? 1 : 0));
   steps.forEach((li, k) => li.classList.toggle('on', dr[k] > .5 || p > 2.6 || reduced));
-  if (!room && st !== posterStation && stage.classList.contains('posters')) { posterStation = st; poster.src = `assets/posters/${names[st]}.webp`; }
+  const posterKey = st === 0 && door.state !== 'closed' ? 'porta-aberta' : names[st];
+  if (!room && posterKey !== posterStation && stage.classList.contains('posters')) { posterStation = posterKey; poster.src = `assets/posters/${posterKey}.webp`; }
 }
 let pending = false;
 const schedule = () => { if (!pending) { pending = true; requestAnimationFrame(() => { pending = false; tick(); }); } };
